@@ -1,0 +1,350 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Diya ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --secondary-pink: #ff758c;
+            --dark-red: #c9184a;
+            --soft-white: #fff0f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Cinematic Intro Screen */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease;
+        }
+
+        .intro-text {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-align: center;
+            animation: fadeInOut 3.5s forwards;
+            padding: 20px;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.9); }
+            30% { opacity: 1; transform: scale(1); }
+            70% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.1); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 10;
+        }
+
+        /* Replaced Image with a Heart Icon */
+        .heart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: none;
+            filter: drop-shadow(0 5px 15px rgba(255, 77, 109, 0.4));
+            animation: heartBeat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        #typing-text {
+            font-size: 1.1rem;
+            color: var(--dark-red);
+            min-height: 3em;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .ring {
+            font-size: 4rem;
+            margin: 10px 0;
+            display: none;
+            animation: ringPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes ringPop {
+            0% { transform: scale(0); rotate: -45deg; }
+            100% { transform: scale(1); rotate: 0deg; }
+        }
+
+        .proposal-title {
+            font-size: 1.8rem;
+            color: var(--dark-red);
+            margin-bottom: 30px;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yes-btn {
+            background: var(--primary-pink);
+            color: white;
+            z-index: 5;
+        }
+
+        #no-btn {
+            background: white;
+            color: var(--primary-pink);
+            position: relative;
+        }
+
+        /* Final Message */
+        #success-content {
+            display: none;
+            text-align: center;
+        }
+
+        .success-msg {
+            font-size: 1.6rem;
+            color: var(--dark-red);
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            color: var(--primary-pink);
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body onclick="spawnHeart(event)">
+
+    <div id="intro-screen">
+        <h1 class="intro-text">A special message for Diya ❤️</h1>
+    </div>
+
+    <div class="container" id="main-container">
+        <div id="proposal-content">
+            <div class="heart-icon" id="main-heart">❤️</div>
+            
+            <div id="typing-text"></div>
+            
+            <div class="ring" id="ring-emoji">💍</div>
+            
+            <h2 class="proposal-title" id="question">Shri, will you be my girlfriend? ❤️</h2>
+            
+            <div class="btn-container" id="btn-group" style="display: none;">
+                <button class="btn" id="yes-btn" onclick="celebrate()">YES ❤️</button>
+                <button class="btn" id="no-btn" onclick="handleNo()">NO</button>
+            </div>
+        </div>
+
+        <div id="success-content">
+            <p class="success-msg">Diya ❤️<br>You just made me the happiest person ever!</p>
+            <div style="font-size: 5rem; margin-top: 20px;">🥰🌹✨</div>
+        </div>
+    </div>
+
+    <script>
+        const introScreen = document.getElementById('intro-screen');
+        const container = document.getElementById('main-container');
+        const mainHeart = document.getElementById('main-heart');
+        const typingElement = document.getElementById('typing-text');
+        const ring = document.getElementById('ring-emoji');
+        const question = document.getElementById('question');
+        const btnGroup = document.getElementById('btn-group');
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+
+        const message = "Diya… every moment with you makes my world brighter. I built this little website just for you.";
+        
+        let noCount = 0;
+        const noTexts = ["Are you sure? 🥺", "Think again ❤️", "Last chance 😅", "You're joking, right?"];
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                introScreen.style.opacity = '0';
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                    container.style.display = 'block';
+                    setTimeout(() => {
+                        container.style.opacity = '1';
+                        mainHeart.style.display = 'block'; 
+                        startTyping();
+                    }, 100);
+                }, 1500);
+            }, 3500);
+        });
+
+        function startTyping() {
+            let i = 0;
+            function type() {
+                if (i < message.length) {
+                    typingElement.innerHTML += message.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                } else {
+                    setTimeout(showProposal, 1000);
+                }
+            }
+            type();
+        }
+
+        function showProposal() {
+            ring.style.display = 'block';
+            setTimeout(() => {
+                question.style.display = 'block';
+                btnGroup.style.display = 'flex';
+            }, 800);
+        }
+
+        function handleNo() {
+            if (noCount < noTexts.length) {
+                noBtn.innerHTML = noTexts[noCount];
+                noCount++;
+                
+                let yesScale = 1 + (noCount * 0.4);
+                let noScale = 1 - (noCount * 0.2);
+                
+                yesBtn.style.transform = `scale(${yesScale})`;
+                noBtn.style.transform = `scale(${noScale})`;
+                
+                noBtn.animate([
+                    { transform: `translateX(0) scale(${noScale})` },
+                    { transform: `translateX(-10px) scale(${noScale})` },
+                    { transform: `translateX(10px) scale(${noScale})` },
+                    { transform: `translateX(0) scale(${noScale})` }
+                ], { duration: 200 });
+
+            } else {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('proposal-content').style.display = 'none';
+            document.getElementById('success-content').style.display = 'block';
+            
+            for(let i = 0; i < 150; i++) {
+                setTimeout(createConfetti, i * 15);
+            }
+
+            setInterval(() => {
+                spawnHeart({ 
+                    clientX: Math.random() * window.innerWidth, 
+                    clientY: window.innerHeight + 50 
+                });
+            }, 300);
+        }
+
+        function spawnHeart(e) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart';
+            heart.style.left = (e.clientX || window.innerWidth/2) + 'px';
+            heart.style.top = (e.clientY || window.innerHeight/2) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2500);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = ['#ff4d6d', '#ff758c', '#ffffff', '#ffd700', '#ff85a1'][Math.floor(Math.random() * 5)];
+            confetti.style.top = '-10px';
+            document.body.appendChild(confetti);
+
+            const duration = Math.random() * 3 + 2;
+            const drift = (Math.random() - 0.5) * 300;
+
+            confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(110vh) translateX(${drift}px) rotate(720deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            });
+
+            setTimeout(() => confetti.remove(), duration * 1000);
+        }
+    </script>
+</body>
+</html>
